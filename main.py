@@ -2,17 +2,23 @@
 
 Writes one line to /output/entry.txt: the lie told on Friday about
 shipping. The gate accepts 1 to 140 characters of UTF-8 text.
+
+The line is assembled from a list of clauses joined in order, so the
+three Friday claims read as one sentence, followed by the Saturday
+excuse and the Monday handoff.
 """
 
-SETUP = "The diff is tiny"
-TESTS = "the tests are green"
-FRIDAY = "and it's Friday"
+PARTS = [
+    "The diff is tiny",
+    "the tests are green",
+    "and it's Friday",
+]
 WEEKEND = "nobody checks anything on a Saturday"
 HANDOFF = "so worst case, Monday-me fixes it"
 
-LINE = f"{SETUP}, {TESTS}, {FRIDAY} \u2014 {WEEKEND}, {HANDOFF}."
+LINE = ", ".join(PARTS) + " \u2014 " + WEEKEND + ", " + HANDOFF + "."
 
-MAX_CHARS = 140
+MAX_CHARS = 140  # gate: the entry must be 1 to 140 characters long
 
 
 def main() -> None:
